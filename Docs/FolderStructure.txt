@@ -1,0 +1,133 @@
+# Unity Project Folder Structure
+# Kurukshetra: Dharma Yuddha
+# ───────────────────────────────────────────────
+
+Assets/
+├── _Game/                    # Root game folder
+│   ├── Scripts/              # ← All .cs files (see breakdown below)
+│   ├── Scenes/
+│   │   ├── Boot.unity        # Loading & Firebase init
+│   │   ├── MainMenu.unity    # Lobby, character select
+│   │   ├── Kurukshetra.unity # Main battle map
+│   │   └── LoadingScreen.unity
+│   │
+│   ├── Prefabs/
+│   │   ├── Players/
+│   │   │   ├── Archer.prefab
+│   │   │   ├── GadaWarrior.prefab
+│   │   │   ├── SpearMaster.prefab
+│   │   │   ├── Support.prefab
+│   │   │   └── Commander.prefab
+│   │   ├── Projectiles/
+│   │   │   ├── Arrow.prefab
+│   │   │   ├── HeavyArrow.prefab (piercing)
+│   │   │   ├── SpearThrow.prefab
+│   │   │   └── DivyaAstra.prefab
+│   │   ├── VFX/
+│   │   │   ├── HitEffect.prefab
+│   │   │   ├── GroundSlam.prefab
+│   │   │   ├── ShieldAura.prefab
+│   │   │   ├── DharmaHighAura.prefab
+│   │   │   └── DharmaLowAura.prefab
+│   │   ├── UI/
+│   │   │   ├── HUD.prefab
+│   │   │   ├── KillFeedEntry.prefab
+│   │   │   └── FloatingText.prefab
+│   │   └── Environment/
+│   │       ├── CommandTower.prefab
+│   │       ├── WarCamp.prefab
+│   │       └── ElephantNPC.prefab
+│   │
+│   ├── Art/
+│   │   ├── Characters/
+│   │   │   ├── Pandavas/
+│   │   │   └── Kauravas/
+│   │   ├── Environment/
+│   │   │   ├── Terrain/
+│   │   │   ├── Props/
+│   │   │   └── Skyboxes/
+│   │   └── UI/
+│   │       ├── Icons/
+│   │       ├── Fonts/
+│   │       └── Backgrounds/
+│   │
+│   ├── Materials/
+│   │   ├── Characters/
+│   │   ├── Environment/
+│   │   └── VFX/
+│   │
+│   ├── Animations/
+│   │   ├── Archer/
+│   │   │   ├── Idle.anim
+│   │   │   ├── Walk.anim
+│   │   │   ├── Sprint.anim
+│   │   │   ├── Attack_1.anim
+│   │   │   ├── Attack_2.anim
+│   │   │   ├── Attack_3.anim (combo)
+│   │   │   ├── HeavyAttack.anim
+│   │   │   ├── Ability.anim
+│   │   │   ├── Ultimate.anim
+│   │   │   ├── Dodge.anim
+│   │   │   ├── Jump.anim
+│   │   │   ├── Death.anim
+│   │   │   └── Respawn.anim
+│   │   └── [Same structure for each class]
+│   │
+│   ├── Audio/
+│   │   ├── Music/
+│   │   │   ├── WarDrum_Loop.mp3
+│   │   │   ├── Pandavas_Victory.mp3
+│   │   │   └── Kauravas_Victory.mp3
+│   │   └── SFX/
+│   │       ├── Combat/
+│   │       │   ├── SwordSwing_01-05.wav
+│   │       │   ├── ArrowFire_01-03.wav
+│   │       │   ├── ArrowHit.wav
+│   │       │   └── GadaSlam.wav
+│   │       ├── Abilities/
+│   │       │   └── AstraExplosion.wav
+│   │       └── UI/
+│   │           ├── ButtonClick.wav
+│   │           └── KillConfirm.wav
+│   │
+│   ├── Addressables/          # For DLC/patch content
+│   │   ├── Skins/
+│   │   └── WeaponEffects/
+│   │
+│   └── Resources/
+│       ├── NetworkPrefabs/    # Photon registered prefabs
+│       └── Settings/
+│
+├── Plugins/
+│   ├── Fusion/                # Photon Fusion 2 SDK
+│   └── Firebase/              # Firebase Unity SDK
+│
+└── StreamingAssets/
+    ├── google-services.json   # Firebase Android config
+    └── GoogleService-Info.plist # Firebase iOS config
+
+# ───────────────────────────────────────────────
+# Scripts/ Breakdown
+# ───────────────────────────────────────────────
+Scripts/
+├── Player/
+│   ├── PlayerController.cs
+│   └── PlayerInputHandler.cs
+├── Combat/
+│   ├── CombatSystem.cs
+│   └── ArrowProjectile.cs
+├── Characters/
+│   └── CharacterClasses.cs    # All 5 classes in one file
+├── Abilities/
+│   └── DivyaAstra.cs
+├── Network/
+│   ├── NetworkManager.cs
+│   └── BackendService.cs
+├── Managers/
+│   ├── GameManager.cs
+│   └── SpawnAndPoolManager.cs
+├── UI/
+│   └── UIManager.cs
+└── Systems/
+    ├── HelperSystems.cs        # Camera, VFX, Audio
+    └── DharmaAndRanking.cs
